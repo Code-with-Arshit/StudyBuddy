@@ -69,8 +69,8 @@ export async function signInWithGoogle(): Promise<{
       const user = result.user;
       return {
         id: user.uid,
-        name: user.displayName || "Student User",
-        email: user.email || "student@university.edu",
+        name: user.displayName || "Arshit Bharara",
+        email: user.email || "arshitbharara@student.gsu.edu",
         avatarUrl: user.photoURL || undefined,
       };
     } catch (error) {
@@ -81,9 +81,9 @@ export async function signInWithGoogle(): Promise<{
   // Graceful prototype fallback
   return {
     id: "usr-" + Math.random().toString(36).substring(2, 9),
-    name: "Alex Rivera",
-    email: "alex.rivera@student.gsu.edu",
-    avatarUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
+    name: "Arshit Bharara",
+    email: "arshitbharara@student.gsu.edu",
+    avatarUrl: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80",
   };
 }
 

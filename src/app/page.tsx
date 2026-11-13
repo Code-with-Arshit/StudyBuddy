@@ -85,10 +85,10 @@ export default function StudyBuddyApp() {
   const handleDemoSignIn = async () => {
     setIsLoading(true);
     const demoProfile: UserProfile = {
-      id: "demo-alex-rivera",
-      name: "Alex Rivera",
-      email: "alex.rivera@student.gsu.edu",
-      avatarUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
+      id: "demo-arshit-bharara",
+      name: "Arshit Bharara",
+      email: "arshitbharara@student.gsu.edu",
+      avatarUrl: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80",
       university: "Georgia State University",
       major: "Computer Science",
       courses: ["CSC 2720: Data Structures", "MATH 2211: Calculus of One Variable I"],
