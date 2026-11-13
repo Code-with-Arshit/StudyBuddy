@@ -117,6 +117,38 @@ export default function StudyBuddyApp() {
     setIsLoading(false);
   };
 
+  // Custom Sign-In or Sign-Up (Email, Apple, SSO)
+  const handleCustomAuth = async (
+    name: string,
+    email: string,
+    university: string = "Georgia State University"
+  ) => {
+    setIsLoading(true);
+    const cleanName = name.trim() || "Student User";
+    const customProfile: UserProfile = {
+      id: "usr-" + Math.random().toString(36).substring(2, 9),
+      name: cleanName,
+      email: email.trim() || "student@gsu.edu",
+      avatarUrl: `https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80`,
+      university,
+      major: "Computer Science",
+      courses: ["CSC 2720: Data Structures", "MATH 2211: Calculus of One Variable I"],
+      habits: {
+        timePreference: "Night",
+        environmentPreference: "Collaborative",
+        sessionLength: "Deep Dive (3-4h+)",
+        studyLocation: "Library",
+      },
+      availability: {},
+      isOnboarded: false,
+      createdAt: new Date().toISOString(),
+    };
+    await saveUserProfile(customProfile);
+    setUser(customProfile);
+    setStep("onboarding");
+    setIsLoading(false);
+  };
+
   // Complete Onboarding Flow
   const handleOnboardingComplete = async (updatedProfile: UserProfile) => {
     setIsLoading(true);
@@ -182,6 +214,7 @@ export default function StudyBuddyApp() {
           <LoginView
             onSignIn={handleGoogleSignIn}
             onDemoSignIn={handleDemoSignIn}
+            onCustomAuth={handleCustomAuth}
             isLoading={isLoading}
           />
         )}
