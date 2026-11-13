@@ -79,11 +79,10 @@ export async function signInWithGoogle(): Promise<{
   }
 
   // Graceful prototype fallback
-  await new Promise((resolve) => setTimeout(resolve, 600));
   return {
     id: "usr-" + Math.random().toString(36).substring(2, 9),
     name: "Alex Rivera",
-    email: "alex.rivera@berkeley.edu",
+    email: "alex.rivera@student.gsu.edu",
     avatarUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
   };
 }
